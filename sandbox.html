@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sandbox · justwanshot</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bg: '#0f1115',
+            surface: '#161a22',
+            surface2: '#1d222d',
+            border: '#272d3a',
+            accent: '#4f8cff',
+            safe: '#22c55e',
+            warn: '#f59e0b',
+            danger: '#ff4d4f'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { background-color: #0f1115; color: #eef1f5; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+
+    /* Windows desktop */
+    .win-desktop {
+      background: linear-gradient(135deg, #1a1f3a 0%, #0b1530 50%, #1a0f2e 100%);
+      position: relative;
+      overflow: hidden;
+      transition: background 0.5s;
+    }
+    .win-desktop::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 20% 30%, rgba(79,140,255,0.15) 0%, transparent 40%),
+        radial-gradient(circle at 80% 70%, rgba(139,92,246,0.12) 0%, transparent 40%);
+      pointer-events: none;
+      transition: opacity 0.5s;
+    }
+    .win-desktop.attacked {
+      background: linear-gradient(135deg, #2a0a0d 0%, #1a0507 50%, #2a0a15 100%);
+      animation: attackPulse 0.8s ease-in-out infinite;
+    }
+    .win-desktop.attacked::before {
+      background-image:
+        radial-gradient(circle at 30% 40%, rgba(255,77,79,0.35) 0%, transparent 50%),
+        radial-gradient(circle at 70% 60%, rgba(255,0,60,0.25) 0%, transparent 50%);
+    }
+    @keyframes attackPulse {
+      0%,100% { box-shadow: inset 0 0 120px rgba(255,77,79,0.2); }
+      50% { box-shadow: inset 0 0 180px rgba(255,77,79,0.4); }
+    }
+
+    /* Desktop icons */
+    .desktop-icon {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s, outline 0.15s;
+      user-select: none;
+      width: 92px;
+    }
+    .desktop-icon:hover { background: rgba(255,255,255,0.08); }
+    .desktop-icon.selected { background: rgba(79,140,255,0.25); outline: 1px solid rgba(79,140,255,0.6); }
+    .desktop-icon .icon-img {
+      width: 52px;
+      height: 52px;
+      font-size: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .desktop-icon .icon-label {
+      font-size: 11px;
+      color: white;
+      text-align: center;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.9);
+      line-height: 1.25;
+      word-break: break-word;
+    }
+
+    /* EXE file highlight */
+    .exe-icon .icon-img {
+      animation: exeGlow 2s ease-in-out infinite;
+      border-radius: 8px;
+    }
+    @keyframes exeGlow {
+      0%,100% { filter: drop-shadow(0 0 4px rgba(255,77,79,0.4)); }
+      50% { filter: drop-shadow(0 0 12px rgba(255,77,79,0.8)); }
+    }
+
+    .exe-badge {
+      position: absolute;
+      bottom: -2px;
+      right: -4px;
+      background: #ff4d4f;
+      color: white;
+      font-size: 9px;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 3px;
+      border: 1.5px solid #0b1530;
+      letter-spacing: 0.5px;
+      box-shadow: 0 2px 6px rgba(255,77,79,0.5);
+    }
+
+    /* Taskbar */
+    .win-taskbar {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 48px;
+      background: rgba(15, 20, 35, 0.85);
+      backdrop-filter: blur(24px);
+      border-top: 1px solid rgba(255,255,255,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 12px;
+      z-index: 20;
+    }
+    .tb-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.15s;
+      color: #c8ccd2;
+    }
+    .tb-btn:hover { background: rgba(255,255,255,0.08); }
+
+    /* SmartScreen dialog */
+    .smartscreen-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.65);
+      backdrop-filter: blur(6px);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      animation: fadeIn 0.2s ease-out;
+    }
+    .smartscreen-dialog {
+      background: #1c2130;
+      border-radius: 10px;
+      width: 100%;
+      max-width: 460px;
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.8);
+      border: 1px solid rgba(255,255,255,0.1);
+      animation: scaleIn 0.25s ease-out;
+    }
+    .smartscreen-header {
+      background: linear-gradient(135deg, #1e3a5f, #1c2130);
+      padding: 20px 24px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .smartscreen-body {
+      padding: 20px 24px;
+    }
+    .smartscreen-meta {
+      background: rgba(0,0,0,0.25);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: #9aa0a6;
+      line-height: 1.7;
+      margin-top: 14px;
+    }
+    .smartscreen-meta strong { color: #eef1f5; }
+    .smartscreen-actions {
+      padding: 14px 24px 20px;
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes scaleIn {
+      from { opacity: 0; transform: scale(0.92); }
+      to { opacity: 1; transform: none; }
+    }
+    @keyframes shake {
+      0%,100% { transform: translateX(0); }
+      20%,60% { transform: translateX(-6px); }
+      40%,80% { transform: translateX(6px); }
+    }
+    .shake { animation: shake 0.4s ease; }
+
+    /* Attack overlay */
+    .attack-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 0, 5, 0.85);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      animation: fadeIn 0.3s ease-out;
+    }
+    .attack-card {
+      background: #1a0d0e;
+      border: 2px solid #ff4d4f;
+      border-radius: 14px;
+      max-width: 480px;
+      width: 100%;
+      padding: 28px 24px;
+      box-shadow: 0 0 60px rgba(255,77,79,0.5);
+      animation: scaleIn 0.3s ease-out;
+    }
+    .progress-bar-attack {
+      height: 6px;
+      background: #2a1416;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 16px 0 10px;
+    }
+    .progress-bar-attack > div {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ff4d4f, #ff8a8b);
+      transition: width 2.5s ease-out;
+    }
+
+    .edu-card {
+      background: #161a22;
+      border: 1px solid #272d3a;
+      border-radius: 14px;
+      max-width: 520px;
+      width: 100%;
+      padding: 28px 24px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.7);
+      animation: scaleIn 0.3s ease-out;
+    }
+
+    .fade-in { animation: fadeIn 0.3s ease-out; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+  <!-- Sandbox banner -->
+  <div class="bg-amber-500/10 border-b border-amber-500/40 px-4 py-2.5 flex items-center justify-between gap-3 shrink-0">
+    <div class="flex items-center gap-2 text-xs text-amber-200 min-w-0">
+      <span class="text-base shrink-0">🔒</span>
+      <span class="font-bold shrink-0">SANDBOX</span>
+      <span class="text-amber-300/70 truncate hidden sm:inline">· Isolated environment · No real malware will run</span>
+    </div>
+    <div class="flex items-center gap-3 shrink-0">
+      <button onclick="resetSandbox()" class="text-xs text-amber-200 hover:text-white underline">Reset</button>
+      <a href="verify.html" class="text-xs text-amber-200 hover:text-white underline">← Back to Verify</a>
+    </div>
+  </div>
+
+  <!-- Windows desktop -->
+  <div class="win-desktop flex-1 relative" id="desktop">
+
+    <!-- Hint -->
+    <div class="absolute top-4 right-4 z-10 px-3 py-2 rounded-lg bg-black/40 border border-white/10 text-xs text-slate-200 backdrop-blur-sm max-w-[220px]">
+      💡 Try double-clicking the suspicious file on the desktop.
+    </div>
+
+    <!-- Desktop icons -->
+    <div class="absolute top-4 left-4 flex flex-col gap-1 z-10">
+      <div class="desktop-icon" onclick="selectIcon(this)">
+        <div class="icon-img">🗑️</div>
+        <div class="icon-label">Recycle Bin</div>
+      </div>
+      <div class="desktop-icon" onclick="selectIcon(this)">
+        <div class="icon-img">🌐</div>
+        <div class="icon-label">Browser</div>
+      </div>
+      <div class="desktop-icon exe-icon" onclick="selectIcon(this); openExe();">
+        <div class="icon-img">
+          📄
+          <span class="exe-badge">EXE</span>
+        </div>
+        <div class="icon-label">Invoice_Oct.pdf.exe</div>
+      </div>
+    </div>
+
+    <!-- Taskbar -->
+    <div class="win-taskbar">
+      <div class="flex items-center gap-1">
+        <div class="tb-btn" title="Start">⊞</div>
+        <div class="tb-btn" title="Search">🔍</div>
+        <div class="tb-btn" title="Task View">▢</div>
+      </div>
+      <div class="absolute right-4 flex items-center gap-3 text-xs text-slate-300">
+        <span>🔊</span>
+        <span>🌐</span>
+        <div class="text-right leading-tight">
+          <div id="tbTime">12:00 PM</div>
+          <div id="tbDate">1/1/2026</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SmartScreen dialog -->
+  <div id="smartscreen" class="smartscreen-overlay" style="display:none;">
+    <div class="smartscreen-dialog" id="ssDialog">
+      <div class="smartscreen-header">
+        <div class="w-10 h-10 rounded-lg bg-blue-500/20 border border-blue-400/40 flex items-center justify-center text-xl">🛡️</div>
+        <div class="flex-1">
+          <div class="text-sm font-bold text-white">Windows protected your PC</div>
+          <div class="text-xs text-slate-400 mt-0.5">Microsoft Defender SmartScreen</div>
+        </div>
+      </div>
+      <div class="smartscreen-body">
+        <p class="text-sm text-slate-200 leading-relaxed">
+          Microsoft Defender SmartScreen prevented an unrecognized app from starting. Running this app might put your PC at risk.
+        </p>
+        <div class="smartscreen-meta">
+          <div><strong>App:</strong> Invoice_Oct.pdf.exe</div>
+          <div><strong>Publisher:</strong> <span class="text-amber-300">Unknown publisher</span></div>
+        </div>
+      </div>
+      <div class="smartscreen-actions">
+        <button onclick="closeSmartScreen()" class="px-4 py-2 rounded-lg bg-surface2 hover:bg-surface border border-border text-sm font-semibold text-slate-200 transition">
+          Don't run
+        </button>
+        <button id="btnMoreInfo" onclick="showRunAnyway()" class="px-4 py-2 rounded-lg bg-blue-500 hover:bg-blue-400 text-white text-sm font-bold transition">
+          More info
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Attack overlay -->
+  <div id="attackOverlay" class="attack-overlay" style="display:none;">
+    <div class="attack-card">
+      <div class="flex items-center gap-3 mb-3">
+        <div class="text-3xl">⚠️</div>
+        <div>
+          <div class="text-base font-extrabold text-red-400">Running untrusted file…</div>
+          <div class="text-xs text-red-300/80 font-mono mt-0.5">Invoice_Oct.pdf.exe</div>
+        </div>
+      </div>
+      <div class="progress-bar-attack"><div id="attackBar"></div></div>
+      <div id="attackLog" class="text-xs text-red-300 font-mono min-h-[18px]"></div>
+    </div>
+  </div>
+
+  <!-- Educational card -->
+  <div id="eduOverlay" class="attack-overlay" style="display:none;">
+    <div class="edu-card">
+      <div class="flex items-center gap-3 mb-3">
+        <div class="w-12 h-12 rounded-xl bg-red-500/15 border border-red-500/40 flex items-center justify-center text-2xl">🚨</div>
+        <div>
+          <div class="text-lg font-extrabold text-white">You just clicked it.</div>
+          <div class="text-xs text-slate-400">In the real world, this is the moment of infection.</div>
+        </div>
+      </div>
+      <p class="text-sm text-slate-300 leading-relaxed mt-4">
+        This file is a <strong class="text-white">trojan</strong> — disguised as a PDF to trick you into running it.
+        Within seconds, a real one could:
+      </p>
+      <ul class="text-sm text-slate-300 leading-relaxed mt-3 space-y-1.5 pl-1">
+        <li>• Read your documents and photos</li>
+        <li>• Steal saved passwords and session cookies</li>
+        <li>• Send data to a remote attacker</li>
+      </ul>
+      <div class="mt-4 p-3 rounded-lg bg-safe/10 border border-safe/30 text-xs text-emerald-200">
+        ✅ Nothing actually happened here — this is a <strong>sandbox</strong>. No real malware, no data collected.
+      </div>
+      <div class="flex flex-col sm:flex-row gap-2 mt-5">
+        <button onclick="resetSandbox()" class="flex-1 px-4 py-2.5 rounded-xl bg-surface2 hover:bg-surface border border-border text-sm font-bold text-slate-200 transition">
+          Back to Safety
+        </button>
+        <a href="understand.html" class="flex-1 text-center px-4 py-2.5 rounded-xl bg-accent hover:bg-blue-500 text-white text-sm font-bold transition">
+          Learn how trojans work →
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* Clock */
+    function updateClock() {
+      const d = new Date();
+      const t = d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+      const dt = d.toLocaleDateString('en-US');
+      document.getElementById('tbTime').textContent = t;
+      document.getElementById('tbDate').textContent = dt;
+    }
+    updateClock();
+    setInterval(updateClock, 30000);
+
+    /* Icon selection */
+    function selectIcon(el) {
+      document.querySelectorAll('.desktop-icon').forEach(i => i.classList.remove('selected'));
+      el.classList.add('selected');
+    }
+
+    /* Open EXE → SmartScreen */
+    function openExe() {
+      document.getElementById('smartscreen').style.display = 'flex';
+      document.getElementById('ssDialog').classList.remove('shake');
+      document.getElementById('btnMoreInfo').dataset.mode = 'more';
+      document.getElementById('btnMoreInfo').textContent = 'More info';
+      document.getElementById('btnMoreInfo').onclick = showRunAnyway;
+      document.getElementById('btnMoreInfo').className = 'px-4 py-2 rounded-lg bg-blue-500 hover:bg-blue-400 text-white text-sm font-bold transition';
+    }
+
+    /* Show "Run anyway" */
+    function showRunAnyway() {
+      const btn = document.getElementById('btnMoreInfo');
+      btn.textContent = 'Run anyway';
+      btn.className = 'px-4 py-2 rounded-lg bg-red-500 hover:bg-red-400 text-white text-sm font-bold transition';
+      btn.onclick = runAnyway;
+      document.getElementById('ssDialog').classList.add('shake');
+      setTimeout(() => document.getElementById('ssDialog').classList.remove('shake'), 500);
+    }
+
+    function closeSmartScreen() {
+      document.getElementById('smartscreen').style.display = 'none';
+    }
+
+    /* Run anyway → attack → education */
+    function runAnyway() {
+      closeSmartScreen();
+      document.getElementById('attackOverlay').style.display = 'flex';
+      document.getElementById('desktop').classList.add('attacked');
+
+      const bar = document.getElementById('attackBar');
+      const log = document.getElementById('attackLog');
+      requestAnimationFrame(() => { bar.style.width = '100%'; });
+
+      const logs = [
+        'Extracting payload…',
+        'Writing to AppData…',
+        'Establishing C2 connection…',
+        'Uploading contacts…'
+      ];
+      logs.forEach((text, i) => {
+        setTimeout(() => { log.textContent = text; }, (i + 1) * 550);
+      });
+
+      setTimeout(() => {
+        document.getElementById('attackOverlay').style.display = 'none';
+        document.getElementById('eduOverlay').style.display = 'flex';
+      }, 2800);
+    }
+
+    /* Reset */
+    function resetSandbox() {
+      document.getElementById('smartscreen').style.display = 'none';
+      document.getElementById('attackOverlay').style.display = 'none';
+      document.getElementById('eduOverlay').style.display = 'none';
+      document.getElementById('desktop').classList.remove('attacked');
+      document.getElementById('attackBar').style.width = '0%';
+      document.getElementById('attackLog').textContent = '';
+      document.querySelectorAll('.desktop-icon').forEach(i => i.classList.remove('selected'));
+    }
+
+    /* Keyboard escape */
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') resetSandbox();
+    });
+  </script>
+
+  <script>
+    // Keep existing toast helper compatible if needed
+    function showToast(msg) {
+      // simple fallback — sandbox has no toast, so just log
+      console.log('[sandbox]', msg);
+    }
+  </script>
+</body>
+</html>

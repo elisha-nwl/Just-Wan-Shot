@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3. Verify · justwanshot</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Inter', 'sans-serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+          },
+          colors: {
+            bg: '#0f1115',
+            surface: '#161a22',
+            surface2: '#1d222d',
+            border: '#272d3a',
+            accent: '#4f8cff',
+            safe: '#22c55e',
+            warn: '#f59e0b',
+            danger: '#ff4d4f'
+          }
+        }
+      }
+    };
+  </script>
+ <style>
+  body {
+    background:
+      linear-gradient(180deg, rgba(15, 17, 21, 0.30) 0%, rgba(15, 17, 21, 0.45) 100%),
+      url("./little%20pony.jpg") center / cover fixed no-repeat;
+    color: #eef1f5;
+  }
+  .fade-in { animation: fadeIn 0.25s ease-out; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+</style>
+
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-blue-500/30 selection:text-blue-200">
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-xl bg-surface2 border border-border text-sm font-medium text-white shadow-xl"></div>
+
+  <!-- Shared Top Navigation -->
+  <header class="sticky top-0 z-40 bg-bg/90 backdrop-blur-md border-b border-border">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="understand.html" class="flex items-center gap-2.5 text-white font-extrabold text-lg tracking-tight">
+        <span class="w-8 h-8 rounded-lg bg-accent/15 border border-accent/40 text-accent flex items-center justify-center text-sm">🛡️</span>
+        <span>justwanshot</span>
+      </a>
+
+     <nav class="flex items-center gap-1.5 sm:gap-2 bg-surface p-1 rounded-xl border border-border text-xs sm:text-sm font-semibold">
+  <span onclick="showToast('Layer 1: Understand — coming soon')" class="px-3 py-1.5 rounded-lg text-slate-500 cursor-not-allowed select-none">1. Understand</span>
+  <span onclick="showToast('Layer 2: Prevent — coming soon')" class="px-3 py-1.5 rounded-lg text-slate-500 cursor-not-allowed select-none">2. Prevent</span>
+  <span class="px-3 py-1.5 rounded-lg bg-warn text-slate-950 cursor-default">3. Verify</span>
+</nav>
+
+      </a>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto w-full px-4 sm:px-6 py-10 sm:py-14 space-y-12">
+    <!-- Hero -->
+    <section class="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-border pb-8">
+      <div class="space-y-3 max-w-2xl">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#152232]/90 border border-[#6ee7b7]/50 text-[#6ee7b7] text-xs font-bold uppercase tracking-wider shadow-md">
+          Layer 3 of 3 · Verify
+        </div>
+        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+          Test your intuition &amp; share as a Safety Ambassador
+        </h1>
+        <p class="text-xs sm:text-sm font-medium text-black">
+          Check your signal-spotting instincts with 6 quick scenarios, generate your Safety Ambassador card, or jump into the full interactive simulation.
+        </p>
+      </div>
+      
+    </section>
+
+    <!-- Quiz + Ambassador Grid -->
+    <section class="grid lg:grid-cols-12 gap-8 items-start">
+      <!-- Left: 6-Question Intuition Quiz -->
+      <div class="lg:col-span-7 rounded-2xl bg-surface border border-border p-6 space-y-6">
+        <div class="flex items-center justify-between border-b border-border pb-4">
+          <div>
+            <h2 class="text-xl font-extrabold text-white">🎯 6-Question Signal Intuition Quiz</h2>
+            <p class="text-xs text-slate-400 mt-0.5">Instant explanations for every answer.</p>
+          </div>
+          <span id="quizScore" class="px-3 py-1 rounded-full text-xs font-bold bg-accent/15 text-blue-300 border border-accent/30">
+            Score: 0 / 6
+          </span>
+        </div>
+
+        <div id="quizContainer" class="space-y-6"></div>
+      </div>
+
+      <!-- Right: Safety Ambassador Card -->
+      <div class="lg:col-span-5 space-y-5">
+        <div class="rounded-2xl bg-surface border border-border p-6 space-y-4">
+          <span class="text-xs font-bold uppercase tracking-wider text-safe">Peer Protection</span>
+          <h2 class="text-lg font-extrabold text-white">🛡️ Safety Ambassador Card</h2>
+          <p class="text-xs text-slate-400">
+            Personalize a quick reminder card to share in family chats, classrooms, or your workplace.
+          </p>
+
+          <div class="space-y-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Your Name / Alias</label>
+              <input id="ambName" type="text" value="Alex" oninput="updateCard()" class="w-full px-3.5 py-2 rounded-xl bg-bg border border-border text-sm text-white focus:outline-none focus:border-accent" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Community / Group</label>
+              <input id="ambGroup" type="text" value="Family & Friends" oninput="updateCard()" class="w-full px-3.5 py-2 rounded-xl bg-bg border border-border text-sm text-white focus:outline-none focus:border-accent" />
+            </div>
+          </div>
+
+          <!-- Preview Card -->
+          <div class="rounded-2xl bg-gradient-to-br from-surface2 to-bg border border-accent/40 p-5 space-y-2.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-extrabold text-accent tracking-wider">JUSTWANSHOT AMBASSADOR</span>
+              <span id="cardScoreTag" class="font-bold text-safe">0/6 Verified</span>
+            </div>
+            <div id="cardHeadline" class="text-base font-extrabold text-white">
+              Alex · Protecting Family &amp; Friends
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              “Pause 3 seconds before clicking urgent links, double-extension files (.pdf.exe), or over-broad app permissions.”
+            </p>
+          </div>
+
+          <button type="button" onclick="copyAmbassador()" class="w-full py-3 px-4 rounded-xl bg-safe hover:bg-emerald-500 text-slate-950 font-extrabold text-sm transition cursor-pointer">
+            Copy Shareable Reminder Message
+          </button>
+        </div>
+
+        <div class="rounded-2xl bg-surface border border-border p-5 space-y-3">
+          <h3 class="text-sm font-bold text-white">Ready for the hands-on test?</h3>
+          <p class="text-xs text-slate-400">
+            Put your instincts to the test inside the simulated inbox where one wrong click triggers a safe attack walkthrough.
+          </p>
+          <a href="sandbox.html" class="block text-center w-full py-2.5 px-4 rounded-xl bg-accent hover:bg-blue-500 text-white font-bold text-xs sm:text-sm transition">
+            Open Live Inbox Simulation →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Layer Navigation -->
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
+      <a href="prevent.html" class="w-full sm:w-auto text-center px-5 py-3 rounded-xl bg-surface hover:bg-surface2 border border-border text-sm font-semibold text-slate-200 transition">
+        ← Back to Layer 2: Prevent
+      </a>
+      
+    </div>
+  </main>
+
+  <script>
+    const QUIZ = [
+      {
+        q: 'You receive an email attachment named "Receipt_2026.pdf.exe". Which stage is this?',
+        opts: ['Delivery — disguised executable lure', 'Persistence — background hiding', 'Exfiltration — C2 upload'],
+        ans: 0,
+        exp: 'Double extensions (.pdf.exe) are a classic Delivery disguise to trick you into running a program.'
+      },
+      {
+        q: 'A simple wallpaper app demands Accessibility Service and SMS permissions on install. Why is this risky?',
+        opts: ['It improves wallpaper resolution', 'It lets the app read OTPs and tap buttons silently', 'It saves battery life'],
+        ans: 1,
+        exp: 'Accessibility and SMS access allow trojans to intercept 2FA codes and perform actions without consent.'
+      },
+      {
+        q: 'Your phone suddenly gets warm while idle and mobile data spikes overnight. What stage might this indicate?',
+        opts: ['Delivery', 'Persistence & C2 communication', 'Initial app store download'],
+        ans: 1,
+        exp: 'Unexplained heat, battery drain, and background data spikes are common Persistence/C2 signals.'
+      },
+      {
+        q: 'What does a C2 (Command & Control) server do?',
+        opts: ['Patches system vulnerabilities', 'Sends remote commands and receives stolen data', 'Encrypts your local backups safely'],
+        ans: 1,
+        exp: 'C2 is the attacker’s remote walkie-talkie to control infected devices and collect stolen data.'
+      },
+      {
+        q: 'An old classmate messages "lol look at this" with a short link. Best first action?',
+        opts: ['Click quickly before it expires', 'Verify with your friend via another channel first', 'Forward it to a group chat to ask'],
+        ans: 1,
+        exp: 'Hijacked accounts frequently mass-send vague curiosity links. Confirm via another channel first.'
+      },
+      {
+        q: 'Which habit protects your files best if ransomware ever slips past?',
+        opts: ['Keeping offline or separate cloud backups', 'Using incognito mode in your browser', 'Turning off automatic OS updates'],
+        ans: 0,
+        exp: 'Offline/separate backups ensure you can restore your data without paying a ransom.'
+      }
+    ];
+
+    const answers = {};
+
+    function renderQuiz() {
+      const box = document.getElementById('quizContainer');
+      box.innerHTML = QUIZ.map((item, qi) => {
+        const picked = answers[qi];
+        const optsHtml = item.opts.map((opt, oi) => {
+          let cls = 'border-border bg-bg text-slate-200 hover:border-slate-600';
+          if (picked !== undefined) {
+            if (oi === item.ans) cls = 'border-safe bg-safe/15 text-white font-semibold';
+            else if (oi === picked) cls = 'border-danger bg-danger/15 text-slate-300';
+            else cls = 'border-border bg-bg text-slate-500';
+          }
+          return `<button type="button" ${picked !== undefined ? 'disabled' : ''} onclick="answerQuiz(${qi}, ${oi})" class="w-full text-left p-3 rounded-xl border ${cls} text-xs sm:text-sm transition cursor-pointer">${opt}</button>`;
+        }).join('');
+
+        const fb = picked !== undefined
+          ? `<div class="text-xs ${picked === item.ans ? 'text-safe' : 'text-amber-300'} pt-1">${picked === item.ans ? '✅ Correct: ' : '💡 Note: '}${item.exp}</div>`
+          : '';
+
+        return `
+          <div class="space-y-2.5">
+            <div class="text-sm font-bold text-white">${qi + 1}. ${item.q}</div>
+            <div class="space-y-2">${optsHtml}</div>
+            ${fb}
+          </div>
+        `;
+      }).join('');
+
+      const score = Object.keys(answers).filter(k => answers[k] === QUIZ[k].ans).length;
+      document.getElementById('quizScore').textContent = `Score: ${score} / ${QUIZ.length}`;
+      document.getElementById('cardScoreTag').textContent = `${score}/${QUIZ.length} Verified`;
+    }
+
+    function answerQuiz(qi, oi) {
+      if (answers[qi] !== undefined) return;
+      answers[qi] = oi;
+      renderQuiz();
+    }
+
+    function updateCard() {
+      const name = document.getElementById('ambName').value.trim() || 'Safety Ambassador';
+      const group = document.getElementById('ambGroup').value.trim() || 'Everyone';
+      document.getElementById('cardHeadline').textContent = `${name} · Protecting ${group}`;
+    }
+
+    function copyAmbassador() {
+      const name = document.getElementById('ambName').value.trim() || 'Safety Ambassador';
+      const group = document.getElementById('ambGroup').value.trim() || 'Everyone';
+      const msg = `🛡️ ${name} (${group}) — Quick Trojan Defense Tip from justwanshot:\nPause 3 seconds before opening unexpected attachments (.pdf.exe), shortened links, or apps asking for SMS/Accessibility permissions. Try the safe inbox simulation at justwanshot!`;
+      navigator.clipboard?.writeText(msg);
+      showToast('Copied Safety Ambassador message!');
+    }
+
+    renderQuiz();
+  </script>
+
+ 
+  <script>
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+  </script>
+  <script src="chatbot.js"></script>
+</body>
+</html>

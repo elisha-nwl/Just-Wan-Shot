@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1. Understand · justwanshot</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Inter', 'sans-serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+          },
+          colors: {
+            bg: '#0f1115',
+            surface: '#161a22',
+            surface2: '#1d222d',
+            border: '#272d3a',
+            accent: '#4f8cff',
+            safe: '#22c55e',
+            warn: '#f59e0b',
+            danger: '#ff4d4f'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+  body {
+    background:
+      linear-gradient(180deg, rgba(15, 17, 21, 0.30) 0%, rgba(15, 17, 21, 0.45) 100%),
+      url("./little%20pony.jpg") center / cover fixed no-repeat;
+    color: #eef1f5;
+  }
+  .fade-in { animation: fadeIn 0.25s ease-out; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+</style>
+
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-blue-500/30 selection:text-blue-200">
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-xl bg-surface2 border border-border text-sm font-medium text-white shadow-xl"></div>
+
+  <!-- Shared Top Navigation -->
+  <header class="sticky top-0 z-40 bg-transparent">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="understand.html" class="flex items-center gap-2.5 text-white font-extrabold text-lg tracking-tight">
+        <span class="w-8 h-8 rounded-lg bg-accent/15 border border-accent/40 text-accent flex items-center justify-center text-sm">🛡️</span>
+        <span>justwanshot</span>
+      </a>
+
+      <nav class="flex items-center gap-1.5 sm:gap-2 bg-surface p-1 rounded-xl border border-border text-xs sm:text-sm font-semibold">
+  <span class="px-3 py-1.5 rounded-lg bg-accent text-white cursor-default">1. Understand</span>
+  <span onclick="showToast('Layer 2: Prevent — coming soon')" class="px-3 py-1.5 rounded-lg text-slate-500 cursor-not-allowed select-none">2. Prevent</span>
+  <span onclick="showToast('Layer 3: Verify — coming soon')" class="px-3 py-1.5 rounded-lg text-slate-500 cursor-not-allowed select-none">3. Verify</span>
+</nav>
+
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto w-full px-4 sm:px-6 py-10 sm:py-14 space-y-12">
+    <!-- Hero -->
+    <section class="grid lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-7 space-y-4">
+  <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#152232]/90 border border-[#6ee7b7]/50 text-[#6ee7b7] text-xs font-bold uppercase tracking-wider shadow-md">
+    Layer 1 of 3 · Understand
+  </div>
+
+  <h1 class="inline-block rounded-2xl bg-[#111822]/85 border border-white/15 px-4 py-3 text-3xl sm:text-4xl font-extrabold tracking-tight text-[#faf7f2] leading-tight shadow-lg backdrop-blur-sm">
+    Spot Trojan traps by <span class="text-[#7dd3fc]">intuition &amp; signals</span>—no jargon needed
+  </h1>
+
+  <p class="rounded-2xl bg-[#111822]/88 border border-white/15 px-4 py-3.5 text-[#f5f0e8] text-sm sm:text-base font-medium leading-relaxed shadow-lg backdrop-blur-sm">
+    Trojans rarely look like movie hackers. They arrive as fake invoices, lookalike apps, or urgent links. Learn the 4-stage chain and the everyday clues each stage leaves behind.
+  </p>
+
+  <div class="flex flex-wrap gap-3 pt-1">
+   
+  </div>
+</div>
+
+      <div class="lg:col-span-5 rounded-2xl bg-surface border border-border p-5 space-y-3">
+        <div class="text-xs font-bold uppercase tracking-wider text-safe">Core Principle</div>
+        <p class="text-sm text-slate-200 font-medium leading-relaxed">
+          Recognize risk through <span class="text-accent font-bold">perceivable anomaly signals</span> (odd file extensions, mismatched permissions, battery/data spikes) rather than memorizing technical definitions.
+        </p>
+        
+      </div>
+    </section>
+
+    <!-- 4-Stage Lifecycle -->
+    <section class="space-y-4">
+      <div>
+        <h2 class="text-xl font-extrabold text-white">The 4-Stage Trojan Lifecycle</h2>
+  
+  
+  <p class="text-xs sm:text-sm font-medium text-black">Select each stage to inspect what happens and what signal you can notice.</p>
+
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <button type="button" onclick="setStage(0)" id="st0" class="st-btn p-4 rounded-2xl text-left border-2 border-accent bg-surface transition cursor-pointer">
+          <div class="text-xs font-bold text-accent mb-1">Stage 01</div>
+          <div class="font-bold text-white text-sm sm:text-base">📦 Delivery</div>
+          <div class="text-xs text-slate-400 mt-1">Disguised lure</div>
+        </button>
+        <button type="button" onclick="setStage(1)" id="st1" class="st-btn p-4 rounded-2xl text-left border border-border bg-surface hover:border-slate-600 transition cursor-pointer">
+          <div class="text-xs font-bold text-slate-400 mb-1">Stage 02</div>
+          <div class="font-bold text-white text-sm sm:text-base">🔑 Installation</div>
+          <div class="text-xs text-slate-400 mt-1">Tricked access</div>
+        </button>
+        <button type="button" onclick="setStage(2)" id="st2" class="st-btn p-4 rounded-2xl text-left border border-border bg-surface hover:border-slate-600 transition cursor-pointer">
+          <div class="text-xs font-bold text-slate-400 mb-1">Stage 03</div>
+          <div class="font-bold text-white text-sm sm:text-base">🕵️ Persistence</div>
+          <div class="text-xs text-slate-400 mt-1">Quiet hiding</div>
+        </button>
+        <button type="button" onclick="setStage(3)" id="st3" class="st-btn p-4 rounded-2xl text-left border border-border bg-surface hover:border-slate-600 transition cursor-pointer">
+          <div class="text-xs font-bold text-slate-400 mb-1">Stage 04</div>
+          <div class="font-bold text-white text-sm sm:text-base">📡 Exfiltration</div>
+          <div class="text-xs text-slate-400 mt-1">C2 &amp; data theft</div>
+        </button>
+      </div>
+
+      <div id="stageDetail" class="fade-in rounded-2xl bg-surface border border-border p-6 space-y-4"></div>
+    </section>
+
+    <!-- Everyday Analogies -->
+    <section class="space-y-4">
+      <h2 class="text-xl font-extrabold text-white">Everyday Analogies</h2>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="p-4 rounded-2xl bg-surface border border-border">
+          <div class="text-xs font-bold text-warn">Trojan Lure</div>
+          <div class="font-bold text-white text-sm mt-1">Burglar dressed as a courier</div>
+          <p class="text-xs text-slate-400 mt-1">Looks routine at your door while hiding malicious code inside.</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-surface border border-border">
+          <div class="text-xs font-bold text-danger">Permission Abuse</div>
+          <div class="font-bold text-white text-sm mt-1">Handing house keys to a stranger</div>
+          <p class="text-xs text-slate-400 mt-1">A simple utility app requesting SMS, contacts, or accessibility control.</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-surface border border-border">
+          <div class="text-xs font-bold text-accent">C2 Server</div>
+          <div class="font-bold text-white text-sm mt-1">Thief’s hidden walkie-talkie</div>
+          <p class="text-xs text-slate-400 mt-1">Receives remote instructions and sends stolen info back out.</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-surface border border-border">
+          <div class="text-xs font-bold text-safe">Sandbox</div>
+          <div class="font-bold text-white text-sm mt-1">Quarantine observation room</div>
+          <p class="text-xs text-slate-400 mt-1">Lets you safely observe behavior without risking real files.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Safe Behavior Teardown Simulator -->
+    <section id="teardown" class="rounded-2xl bg-surface border border-border p-6 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-safe">Safe Teardown Logs · Zero Real Payloads</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-white mt-0.5">Compare Risky Click vs. Safe Intuition</h2>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="setScenario(0)" id="sc0" class="sc-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-accent text-white cursor-pointer">1. Fake Invoice (.pdf.exe)</button>
+          <button type="button" onclick="setScenario(1)" id="sc1" class="sc-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-surface2 text-slate-300 cursor-pointer">2. Lookalike App</button>
+          <button type="button" onclick="setScenario(2)" id="sc2" class="sc-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-surface2 text-slate-300 cursor-pointer">3. Short Bonus Link</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        <button type="button" onclick="setStep(0)" id="sp0" class="sp-btn p-2.5 rounded-xl text-left text-xs font-bold bg-safe text-slate-950 cursor-pointer">Step 1 · Lure</button>
+        <button type="button" onclick="setStep(1)" id="sp1" class="sp-btn p-2.5 rounded-xl text-left text-xs font-semibold bg-surface2 text-slate-300 cursor-pointer">Step 2 · Consent</button>
+        <button type="button" onclick="setStep(2)" id="sp2" class="sp-btn p-2.5 rounded-xl text-left text-xs font-semibold bg-surface2 text-slate-300 cursor-pointer">Step 3 · Persistence</button>
+        <button type="button" onclick="setStep(3)" id="sp3" class="sp-btn p-2.5 rounded-xl text-left text-xs font-semibold bg-surface2 text-slate-300 cursor-pointer">Step 4 · Outbound</button>
+      </div>
+
+      <div id="teardownBox" class="grid md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- Bottom Layer Navigation -->
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
+     
+      <a href="prevent.html" class="w-full sm:w-auto text-center px-6 py-3 rounded-xl bg-safe hover:bg-emerald-500 text-slate-950 font-extrabold text-sm transition">
+        Continue to Layer 2: Prevent →
+      </a>
+    </div>
+  </main>
+
+  <script>
+    const STAGES = [
+      {
+        title: 'Stage 01 · Delivery (Getting onto your device)',
+        what: 'Attackers disguise malware as an urgent invoice, a free cracked app, or a shortened link sent from a hijacked friend account.',
+        signal: 'Why is this attachment ending in .pdf.exe, or why is the link domain slightly misspelled?',
+        analogy: 'A thief wearing a courier uniform knocking on your door.'
+      },
+      {
+        title: 'Stage 02 · Installation (Tricking you into opening the door)',
+        what: 'Once opened, the payload asks you to bypass warnings, enable document macros, or grant sensitive permissions like Accessibility or SMS.',
+        signal: 'Why does a basic PDF or flashlight tool need full screen control or my contacts?',
+        analogy: 'Handing a spare copy of your house keys to a stranger.'
+      },
+      {
+        title: 'Stage 03 · Persistence (Hiding in the background)',
+        what: 'The trojan disguises its process name and registers to auto-start whenever your phone or PC reboots.',
+        signal: 'Sudden battery drain, device heating up while idle, or unexplained background mobile data usage.',
+        analogy: 'An intruder hiding quietly in the attic until everyone goes to sleep.'
+      },
+      {
+        title: 'Stage 04 · Exfiltration & C2 (Reporting back & stealing)',
+        what: 'It connects to a Command & Control (C2) server to upload saved passwords, OTP codes, or await remote instructions.',
+        signal: 'Unfamiliar login alerts from another city or unknown outbound connections.',
+        analogy: 'The burglar using a walkie-talkie to report what valuables are inside.'
+      }
+    ];
+
+    const TEARDOWN = [
+      [
+        { log: '[09:14:02] Email received: "Invoice_Oct.pdf.exe" (1.8 MB)', risky: 'Double-clicking immediately because it looks like a routine PDF.', safe: 'Spotting the double extension (.pdf.exe) and verifying via phone/chat first.' },
+        { log: '[09:14:09] Windows SmartScreen warning triggered on unknown publisher', risky: 'Clicking "More info → Run anyway" to view the invoice quickly.', safe: 'Stopping immediately when an ordinary document triggers an executable warning.' },
+        { log: '[09:14:15] Dropped svchost_update.exe into AppData & added Run key', risky: 'Ignoring sudden fan noise and slow startup after the file opens blank.', safe: 'Checking Startup apps and running a reputable antivirus scan right away.' },
+        { log: '[09:15:01] Outbound HTTPS beacon to 185.220.xx.xx:443 (C2)', risky: 'Browser saved passwords and session cookies quietly exfiltrated.', safe: 'No outbound connection ever happens because the file was never executed.' }
+      ],
+      [
+        { log: '[14:02:11] Link shared in group chat: "Free_Pro_Scanner_v2.apk"', risky: 'Downloading the APK directly from a third-party file host.', safe: 'Only installing apps from the official Google Play Store or Apple App Store.' },
+        { log: '[14:03:05] Prompt: "Allow Install Unknown Apps" & "Accessibility Service"', risky: 'Tapping Allow on every pop-up just to get the app working.', safe: 'Denying Accessibility/SMS permissions—a scanner never needs them.' },
+        { log: '[14:03:40] App hides its launcher icon and runs background listener', risky: 'Assuming the app crashed and forgetting about it while phone warms up.', safe: 'Reviewing recently installed apps in Settings and uninstalling immediately.' },
+        { log: '[14:06:12] Intercepting incoming banking 2FA SMS notifications', risky: 'Attacker reads OTP codes in real time without you noticing.', safe: 'Using an authenticator app and keeping OS permissions locked down.' }
+      ],
+      [
+        { log: '[20:41:00] DM from old classmate: "lol is this you? shorturl.cc/xx2"', risky: 'Tapping the short link out of curiosity or panic.', safe: 'Pausing—hijacked accounts commonly mass-send vague curiosity links.' },
+        { log: '[20:41:04] Redirects to lookalike login page: "social-verify-login.xyz"', risky: 'Typing username and password into the fake lookalike domain.', safe: 'Checking the address bar domain before entering any credentials.' },
+        { log: '[20:41:19] Session token captured; auto-forwarding link to your contacts', risky: 'Your account begins messaging all your friends the exact same trap.', safe: 'Messaging your friend on another channel to warn them their account was hacked.' },
+        { log: '[20:45:00] Password & recovery email changed from unfamiliar IP', risky: 'Locked out of your own account within minutes.', safe: '2FA + domain check blocks the credential theft completely.' }
+      ]
+    ];
+
+    let curScenario = 0, curStep = 0;
+
+    function setStage(idx) {
+      STAGES.forEach((_, i) => {
+        const btn = document.getElementById('st' + i);
+        btn.className = i === idx
+          ? 'st-btn p-4 rounded-2xl text-left border-2 border-accent bg-surface transition cursor-pointer'
+          : 'st-btn p-4 rounded-2xl text-left border border-border bg-surface hover:border-slate-600 transition cursor-pointer';
+      });
+      const s = STAGES[idx];
+      document.getElementById('stageDetail').innerHTML = `
+        <h3 class="text-lg font-extrabold text-white">${s.title}</h3>
+        <p class="text-sm text-slate-300 leading-relaxed">${s.what}</p>
+        <div class="grid sm:grid-cols-2 gap-3 pt-1">
+          <div class="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30">
+            <div class="text-xs font-bold text-warn uppercase">Perceivable Signal</div>
+            <div class="text-xs sm:text-sm text-amber-100 mt-1">${s.signal}</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-accent/10 border border-accent/30">
+            <div class="text-xs font-bold text-accent uppercase">Everyday Analogy</div>
+            <div class="text-xs sm:text-sm text-blue-100 mt-1">${s.analogy}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTeardown() {
+      [0, 1, 2].forEach(i => {
+        document.getElementById('sc' + i).className = i === curScenario
+          ? 'sc-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-accent text-white cursor-pointer'
+          : 'sc-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-surface2 text-slate-300 cursor-pointer';
+      });
+      [0, 1, 2, 3].forEach(i => {
+        document.getElementById('sp' + i).className = i === curStep
+          ? 'sp-btn p-2.5 rounded-xl text-left text-xs font-bold bg-safe text-slate-950 cursor-pointer'
+          : 'sp-btn p-2.5 rounded-xl text-left text-xs font-semibold bg-surface2 text-slate-300 cursor-pointer';
+      });
+      const d = TEARDOWN[curScenario][curStep];
+      document.getElementById('teardownBox').innerHTML = `
+        <div class="md:col-span-2 p-3.5 rounded-xl bg-bg border border-border font-mono text-xs text-blue-300">
+          ${d.log}
+        </div>
+        <div class="p-4 rounded-xl bg-danger/10 border border-danger/30">
+          <div class="text-xs font-bold text-danger uppercase">❌ Risky Reaction</div>
+          <p class="text-sm text-slate-200 mt-1">${d.risky}</p>
+        </div>
+        <div class="p-4 rounded-xl bg-safe/10 border border-safe/30">
+          <div class="text-xs font-bold text-safe uppercase">✅ Safe Intuition</div>
+          <p class="text-sm text-slate-200 mt-1">${d.safe}</p>
+        </div>
+      `;
+    }
+
+    function setScenario(i) { curScenario = i; renderTeardown(); }
+    function setStep(i) { curStep = i; renderTeardown(); }
+
+    setStage(0);
+    renderTeardown();
+  </script>
+
+ 
+  <script>
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+  </script>
+
+  <script src="chatbot.js"></script>
+
+</body>
+</html>
+</body>
+</html>

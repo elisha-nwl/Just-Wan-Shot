@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2. Prevent · justwanshot</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Inter', 'sans-serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+          },
+          colors: {
+            bg: '#0f1115',
+            surface: '#161a22',
+            surface2: '#1d222d',
+            border: '#272d3a',
+            accent: '#4f8cff',
+            safe: '#22c55e',
+            warn: '#f59e0b',
+            danger: '#ff4d4f'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+  body {
+    background:
+      linear-gradient(180deg, rgba(15, 17, 21, 0.30) 0%, rgba(15, 17, 21, 0.45) 100%),
+      url("./little%20pony.jpg") center / cover fixed no-repeat;
+    color: #eef1f5;
+  }
+  .fade-in { animation: fadeIn 0.25s ease-out; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+</style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-blue-500/30 selection:text-blue-200">
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-xl bg-surface2 border border-border text-sm font-medium text-white shadow-xl"></div>
+
+  <!-- Shared Top Navigation -->
+  <header class="sticky top-0 z-40 bg-bg/90 backdrop-blur-md border-b border-border">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="understand.html" class="flex items-center gap-2.5 text-white font-extrabold text-lg tracking-tight">
+        <span class="w-8 h-8 rounded-lg bg-accent/15 border border-accent/40 text-accent flex items-center justify-center text-sm">🛡️</span>
+        <span>justwanshot</span>
+      </a>
+
+      <nav class="flex items-center gap-1.5 sm:gap-2 bg-surface p-1 rounded-xl border border-border text-xs sm:text-sm font-semibold">
+  <span onclick="showToast('Layer 1: Understand — coming soon')" class="px-3 py-1.5 rounded-lg text-slate-500 cursor-not-allowed select-none">1. Understand</span>
+  <span class="px-3 py-1.5 rounded-lg bg-safe text-slate-950 cursor-default">2. Prevent</span>
+  <span onclick="showToast('Layer 3: Verify — coming soon')" class="px-3 py-1.5 rounded-lg text-slate-500 cursor-not-allowed select-none">3. Verify</span>
+</nav>
+      
+      </a>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto w-full px-4 sm:px-6 py-10 sm:py-14 space-y-12">
+    <!-- Hero -->
+    <section class="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-border pb-8">
+      <div class="space-y-3 max-w-2xl">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#152232]/90 border border-[#6ee7b7]/50 text-[#6ee7b7] text-xs font-bold uppercase tracking-wider shadow-md">
+          Layer 2 of 3 · Prevent
+        </div>
+        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+          Turn awareness into calm, repeatable habits
+        </h1>
+        <p class=""text-xs sm:text-sm font-medium text-black"">
+          Use the branching decision tree when a trap appears, track your 5+3 habit checklist, and run a 3-minute monthly device checkup.
+        </p>
+      </div>
+      
+    </section>
+
+    <!-- 2A: If... Then... Decision Tree -->
+    <section class="rounded-2xl bg-surface border border-border p-6 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-extrabold text-white">🌳 Scenario “If… Then…” Decision Tree</h2>
+          <p class="text-xs sm:text-sm text-slate-400">Pick a high-frequency situation to see the exact next step.</p>
+        </div>
+        <button type="button" onclick="resetTree()" class="self-start px-3 py-1.5 rounded-lg bg-surface2 border border-border text-xs font-semibold text-slate-300 hover:text-white cursor-pointer">
+          Reset Scenario
+        </button>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+        <button type="button" onclick="selectTree(0)" id="dt0" class="dt-btn p-3.5 rounded-xl text-left text-xs sm:text-sm font-bold border-2 border-safe bg-surface2 text-white cursor-pointer">🔗 Unknown Links</button>
+        <button type="button" onclick="selectTree(1)" id="dt1" class="dt-btn p-3.5 rounded-xl text-left text-xs sm:text-sm font-semibold border border-border bg-bg text-slate-300 cursor-pointer">📄 .exe / .pdf.exe Files</button>
+        <button type="button" onclick="selectTree(2)" id="dt2" class="dt-btn p-3.5 rounded-xl text-left text-xs sm:text-sm font-semibold border border-border bg-bg text-slate-300 cursor-pointer">🔑 Permission Prompts</button>
+        <button type="button" onclick="selectTree(3)" id="dt3" class="dt-btn p-3.5 rounded-xl text-left text-xs sm:text-sm font-semibold border border-border bg-bg text-slate-300 cursor-pointer">📶 Public Wi-Fi</button>
+      </div>
+
+      <div id="treeBox" class="fade-in rounded-xl bg-bg border border-border p-5 space-y-4"></div>
+    </section>
+
+    <!-- 2B: 5+3 Checklist & 3-Min Checkup -->
+    <section class="grid lg:grid-cols-12 gap-8 items-start">
+      <div class="lg:col-span-7 space-y-4">
+        <div class="flex items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-extrabold text-white">✅ 5+3 Minimal Action Checklist</h2>
+            <p class="text-xs sm:text-sm font-medium text-black">5 core must-dos + 3 high-risk scenario rules.</p>
+          </div>
+          <span id="chkBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-safe/15 text-safe border border-safe/30">0 / 8 Done</span>
+        </div>
+
+        <div id="chkList" class="space-y-2.5"></div>
+      </div>
+
+      <div class="lg:col-span-5 space-y-5">
+        <!-- Pocket Card -->
+        <div class="rounded-2xl bg-surface border border-border p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-accent">Pocket Rule</span>
+            <button type="button" onclick="copyChecklist()" class="px-3 py-1 rounded-lg bg-accent/15 text-blue-300 border border-accent/30 text-xs font-semibold hover:bg-accent/25 cursor-pointer">
+              Copy Checklist
+            </button>
+          </div>
+          <h3 class="text-base font-bold text-white">Pause 3 seconds whenever a message creates urgency</h3>
+          <ul class="text-xs text-slate-300 space-y-2 leading-relaxed">
+            <li>• <strong class="text-white">Verify source:</strong> Confirm unexpected invoices or links via a second channel.</li>
+            <li>• <strong class="text-white">Match permissions:</strong> Never give a simple utility SMS, contacts, or accessibility access.</li>
+            <li>• <strong class="text-white">Watch anomalies:</strong> Sudden battery drain, heat, or data spikes are early clues.</li>
+          </ul>
+        </div>
+
+        <!-- 3-Minute Checkup Timer -->
+        <div class="rounded-2xl bg-surface border border-warn/40 p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-warn/15 text-warn">Monthly Habit</span>
+            <span id="timerDisplay" class="font-mono text-sm font-bold text-white">03:00</span>
+          </div>
+          <div>
+            <h3 class="text-base font-extrabold text-white">🩺 3-Minute Device Checkup</h3>
+            <p class="text-xs text-slate-400 mt-1">
+              Check: (1) Apps installed in last 7 days, (2) Accessibility/SMS permissions, (3) Battery &amp; data outliers, (4) Pending OS updates.
+            </p>
+          </div>
+          <button type="button" id="timerBtn" onclick="toggleTimer()" class="w-full py-2.5 px-4 rounded-xl bg-warn hover:bg-amber-400 text-slate-950 font-extrabold text-xs sm:text-sm transition cursor-pointer">
+            Start 3-Minute Checkup Timer
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Layer Navigation -->
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
+      <a href="understand.html" class="w-full sm:w-auto text-center px-5 py-3 rounded-xl bg-surface hover:bg-surface2 border border-border text-sm font-semibold text-slate-200 transition">
+        ← Back to Layer 1: Understand
+      </a>
+      <a href="verify.html" class="w-full sm:w-auto text-center px-6 py-3 rounded-xl bg-accent hover:bg-blue-500 text-white font-extrabold text-sm transition">
+        Continue to Layer 3: Verify →
+      </a>
+    </div>
+  </main>
+
+  <script>
+    const TREES = [
+      {
+        q: 'You receive an unexpected link (e.g., delivery update, account freeze, or friend DM). What is your first move?',
+        choices: [
+          { label: 'It uses a short link or unfamiliar domain (e.g., bank-verify.xyz)', result: '🛑 STOP: Do not click or log in. Open your official app or type the real website manually.' },
+          { label: 'It came from a friend, but the message is vague ("look at this!")', result: '📞 VERIFY: Ask your friend on another channel first—their account may be hijacked.' }
+        ]
+      },
+      {
+        q: 'Someone sends a file named "Invoice.pdf.exe", ".scr", or ".js". What should you do?',
+        choices: [
+          { label: 'Double-click to see if it opens a document', result: '⚠️ DANGER: Double extensions are executable programs. Clicking runs code immediately.' },
+          { label: 'Refuse to open, scan with antivirus, and request a real PDF', result: '✅ SAFE: Confirm by phone/chat and never run executable attachments.' }
+        ]
+      },
+      {
+        q: 'A newly installed app asks for Contacts, SMS, or Accessibility permission.',
+        choices: [
+          { label: 'The app does not need it (e.g., wallpaper, flashlight, game)', result: '🛑 DENY: Excessive permissions are the #1 installation signal. Uninstall the app.' },
+          { label: 'It is a core feature (e.g., messaging app asking for contacts)', result: '✅ ALLOW CAREFULLY: Grant "While using the app" only if downloaded from the official store.' }
+        ]
+      },
+      {
+        q: 'You are connected to free café or airport Wi-Fi and need to check your bank.',
+        choices: [
+          { label: 'Log in over the public Wi-Fi anyway', result: '⚠️ RISKY: Public Wi-Fi is vulnerable to traffic interception and fake hotspots.' },
+          { label: 'Switch to cellular mobile data first', result: '✅ SAFE: Using mobile data avoids untrusted local networks completely.' }
+        ]
+      }
+    ];
+
+    const CHECKLIST = [
+      { tag: 'Must-Do 1', text: 'Keep OS and apps updated automatically' },
+      { tag: 'Must-Do 2', text: 'Install apps only from official stores or verified vendor sites' },
+      { tag: 'Must-Do 3', text: 'Never double-click unfamiliar links or attachments' },
+      { tag: 'Must-Do 4', text: 'Enable Two-Factor Authentication (2FA) on email and banking' },
+      { tag: 'Must-Do 5', text: 'Back up important files offline or to encrypted cloud storage' },
+      { tag: 'Scenario 1', text: 'Call or message on another channel before opening surprise invoices' },
+      { tag: 'Scenario 2', text: 'Audit app permissions right after installation' },
+      { tag: 'Scenario 3', text: 'Switch to mobile data instead of public Wi-Fi for sensitive logins' }
+    ];
+
+    let curTree = 0, pickedChoice = null;
+    const checked = new Set(JSON.parse(localStorage.getItem('jws_chk') || '[]'));
+
+    function selectTree(idx) {
+      curTree = idx;
+      pickedChoice = null;
+      renderTree();
+    }
+    function resetTree() { pickedChoice = null; renderTree(); }
+
+    function renderTree() {
+      [0, 1, 2, 3].forEach(i => {
+        document.getElementById('dt' + i).className = i === curTree
+          ? 'dt-btn p-3.5 rounded-xl text-left text-xs sm:text-sm font-bold border-2 border-safe bg-surface2 text-white cursor-pointer'
+          : 'dt-btn p-3.5 rounded-xl text-left text-xs sm:text-sm font-semibold border border-border bg-bg text-slate-300 cursor-pointer';
+      });
+      const t = TREES[curTree];
+      let html = `<div class="text-sm font-bold text-white">${t.q}</div><div class="grid sm:grid-cols-2 gap-3">`;
+      t.choices.forEach((c, idx) => {
+        const active = pickedChoice === idx ? 'border-accent bg-accent/10' : 'border-border bg-surface hover:border-slate-600';
+        html += `<button type="button" onclick="pickChoice(${idx})" class="p-3.5 rounded-xl border ${active} text-left text-xs sm:text-sm text-slate-200 cursor-pointer transition">${c.label}</button>`;
+      });
+      html += `</div>`;
+      if (pickedChoice !== null) {
+        html += `<div class="p-4 rounded-xl bg-surface2 border border-safe/40 text-xs sm:text-sm text-white font-medium">${t.choices[pickedChoice].result}</div>`;
+      }
+      document.getElementById('treeBox').innerHTML = html;
+    }
+
+    function pickChoice(idx) { pickedChoice = idx; renderTree(); }
+
+    function renderChecklist() {
+      const box = document.getElementById('chkList');
+      box.innerHTML = CHECKLIST.map((item, idx) => {
+        const isDone = checked.has(idx);
+        return `
+          <label class="flex items-center gap-3 p-3.5 rounded-xl bg-surface border ${isDone ? 'border-safe/50 bg-safe/5' : 'border-border'} cursor-pointer transition">
+            <input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleChk(${idx})" class="w-4 h-4 accent-emerald-500 rounded cursor-pointer" />
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-surface2 text-slate-300 shrink-0">${item.tag}</span>
+            <span class="text-xs sm:text-sm ${isDone ? 'line-through text-slate-400' : 'text-slate-100'}">${item.text}</span>
+          </label>
+        `;
+      }).join('');
+      document.getElementById('chkBadge').textContent = `${checked.size} / ${CHECKLIST.length} Done`;
+    }
+
+    function toggleChk(idx) {
+      if (checked.has(idx)) checked.delete(idx); else checked.add(idx);
+      localStorage.setItem('jws_chk', JSON.stringify([...checked]));
+      renderChecklist();
+    }
+
+    function copyChecklist() {
+      const txt = "justwanshot 5+3 Trojan Defense Checklist:\n" + CHECKLIST.map(c => `- [${c.tag}] ${c.text}`).join("\n");
+      navigator.clipboard?.writeText(txt);
+      showToast('Copied 5+3 checklist to clipboard!');
+    }
+
+    let seconds = 180, timerId = null;
+    function toggleTimer() {
+      const btn = document.getElementById('timerBtn');
+      const disp = document.getElementById('timerDisplay');
+      if (timerId) {
+        clearInterval(timerId);
+        timerId = null;
+        btn.textContent = 'Resume 3-Minute Checkup Timer';
+        return;
+      }
+      btn.textContent = 'Pause Timer';
+      timerId = setInterval(() => {
+        seconds--;
+        const m = String(Math.floor(seconds / 60)).padStart(2, '0');
+        const s = String(seconds % 60).padStart(2, '0');
+        disp.textContent = `${m}:${s}`;
+        if (seconds <= 0) {
+          clearInterval(timerId);
+          timerId = null;
+          seconds = 180;
+          disp.textContent = '03:00';
+          btn.textContent = 'Checkup Complete! Run Again';
+          showToast('3-minute monthly checkup complete!');
+        }
+      }, 1000);
+    }
+
+    renderTree();
+    renderChecklist();
+  </script>
+
+ 
+  <script>
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+  </script>
+
+  <script src="chatbot.js"></script>
+</body>
+</html>
+</body>
+</html>
