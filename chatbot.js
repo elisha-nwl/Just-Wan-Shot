@@ -1,6 +1,6 @@
 // chatbot.js — Bottom-right AI floating button & chat widget for all pages
 (function () {
-  const GEMINI_API_KEY = "AQ.Ab8RN6LyhLf4XnXKFK2fwYaYZjWXKx53MfbwhcHIhslEoITnHQ";
+  const GEMINI_API_KEY = "YOUR_API_KEY";
   const MODEL = "gemini-2.5-flash";
 
   const SYSTEM_PROMPT = `You are the justwanshot Trojan Defense Assistant. 
